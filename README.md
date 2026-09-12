@@ -1,37 +1,58 @@
-🥗 NutriMate ML – Backend (Flask + Machine Learning)
-This repository contains the Machine Learning backend for the NutriMate Diet Recommendation App.
-It includes the ML model training code, API creation using Flask, and deployment configuration.
+<img width="1226" height="1283" alt="image" src="https://github.com/user-attachments/assets/39d3fdee-6f8e-47cf-9604-bcdf80e6383c" />
+# 🥗 NutriMate ML – Backend
 
- Live Backend
-API: https://nutrimate-ml-1.onrender.com/
-(Prediction endpoint: /predict)
+This repository contains the **Machine Learning backend** for the **NutriMate Diet Recommendation Web Application**.
 
-About the Project
-NutriMate ML is a lightweight backend built during a Summer Internship at IGDTUW.
-It uses a simple Linear Regression model trained on a sample dataset to predict diet goals (Lose / Maintain / Gain) based on user input data.
+It includes the ML model training code, model serialization using Joblib, and a Flask REST API that receives user health and dietary information and returns a recommended daily calorie prediction along with diet-specific meal suggestions.
 
-Tech Stack
-Python
-Flask
-NumPy
-Pandas
-Scikit-Learn
-Joblib
+## 🚀 Live Backend
 
- Files in This Repo
-train_model.py – code to create and train the ML model
-diet_model.pkl – saved model file
-app.py – Flask API to handle POST requests
-requirements.txt – backend dependencies
-Procfile – Render deployment file
+**Backend API:** https://nutrimate-ml-1.onrender.com/
 
- How It Works
+**Prediction Endpoint:** `/predict`
 
-Model is trained using train_model.py (NumPy & Pandas).
-The trained model is saved as diet_model.pkl.
-Flask loads this model in app.py.
-API receives JSON input → returns prediction as JSON.
+---
 
-Flask loads this model in app.py.
+## 📌 About the Project
 
-API receives JSON input → returns prediction as JSON.
+NutriMate ML is a lightweight Machine Learning backend developed during a **Summer Internship at IGDTUW**.
+
+The backend uses a **Linear Regression** model to predict the user's recommended daily calorie requirement based on:
+
+- Age
+- Height
+- Weight
+- Fitness Goal
+- Diet Type
+
+The predicted calorie requirement is returned through a Flask REST API in **JSON format**. The backend also provides simple rule-based meal recommendations according to the selected diet type.
+
+> **Note:** The current model is a prototype trained on a small sample dataset and is intended to demonstrate the complete ML and API integration workflow rather than provide clinically accurate nutritional advice.
+
+---
+
+## 🛠️ Tech Stack
+
+- **Python** – ML and backend development
+- **Flask** – REST API development
+- **NumPy** – Numerical data processing
+- **Pandas** – Dataset handling and preprocessing
+- **Scikit-Learn** – Linear Regression model
+- **Joblib** – Saving and loading the trained ML model
+- **JSON** – Data exchange between frontend and backend
+- **Flask-CORS** – Cross-origin communication
+- **Render** – Backend deployment
+
+---
+
+## 📂 Project Structure
+
+```text
+NutriMate-ML/
+│
+├── train_model.py       # Train and save the ML model
+├── diet_model.pkl       # Serialized trained model
+├── app.py               # Flask REST API
+├── requirements.txt     # Python dependencies
+├── Procfile             # Render deployment configuration
+└── README.md            # Project documentation
