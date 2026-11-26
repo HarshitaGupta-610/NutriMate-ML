@@ -19,7 +19,7 @@ data = {
 X = np.array([data["age"], data["height"], data["weight"], data["goal"], data["diet"]]).T
 y = np.array(data["calories"])
 
-# ✅ Train model
+# ✅ Train model for regression
 model = LinearRegression()
 model.fit(X, y)
 
